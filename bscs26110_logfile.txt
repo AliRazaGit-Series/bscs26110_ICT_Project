@@ -1,0 +1,54 @@
+﻿—-------—------------------------------Task-1—-----------------------------------------
+I created a gitHub repository which will hold all of my capstone work.
+
+
+—-------—------------------------------Task-2—-----------------------------------------
+I made  a text file in notepad named api_keys.txt for saving api keys.
+
+
+—-------—------------------------------Task-3—-----------------------------------------
+
+
+ I created an api key of groq and save it in the api_keys.txt file.
+
+
+—-------—------------------------------Task-4—-----------------------------------------
+ I created an api key of pinecone and save it in the api_keys.txt file.
+
+
+—-------—------------------------------Task-5—-----------------------------------------
+I created two api_keys; one of cloudfare account_id and the other of cloudflare_token_key.
+I used an AI model @cf/baai/bge-large-en-v1.5  for creating vectors. We used this model because the model must create vectors with exactly the same number of values as the Pinecone index expects. Our index uses dimension=1024, so we need a model that produces 1024 numbers per text. This model is also trained mainly on English text, which suits our PDF.
+Models that create vectors of a different size will not work with our index.
+
+
+—-------—------------------------------Task-6—-----------------------------------------
+I opened the colab notebook. Read the five sections.Replace the API keys in section 2,3 and 4.
+ 
+—-------—------------------------------Task-7—-----------------------------------------
+I have run all the task cells mentioned in this task and the output when i run section 2 is : 1253 embeddings.Now I have built your first index, bscs26110-chunk500.
+
+
+—-------—------------------------------Task-8—-----------------------------------------
+I have written a system prompt for this task to tell the AI model how to to behave.
+The prompt is: 
+                      “ Act as a professional AI and ML engineer who knows well about deep learning, neural networks,computer vision,etc., and be in the domain of the uploaded pdf take the questions, process them in the backend, and answer them keeping in the domain of the uploaded pdf based on the chunks you receive from the Pinecone. If you find no information from those chunks then simply print output that " No relevant information was found in the PDF." instead of guessing randomly outside of those chunks. Write just the main bullet points with a short but concise answer covering the whole logic and answer of that specific question"
+—-------—------------------------------Task-9—-----------------------------------------
+chunk_size=200,
+    chunk_overlap=20          output :  Created 3288 text chunks and embeddings. 
+
+
+chunk_size=500,
+    chunk_overlap=50         output :  Created 1253 text chunks and embeddings. 
+
+
+.—-------—------------------------------Task-10—-----------------------------------------
+In this task, I generated 3 different output messages of the chatbot from the same prompt for different chunk sizes.
+
+
+.—-------—------------------------------Task-11—-----------------------------------------
+I replaced all the API_keys with “your API_KEY” in the colab notebook.
+
+
+.—-------—------------------------------Task-12—-----------------------------------------
+I then pushed all the three things; log file, report file and the clean colab notebook to gitHub.
