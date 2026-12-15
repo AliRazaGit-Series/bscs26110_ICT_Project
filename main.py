@@ -1,5 +1,5 @@
 import os
-
+from fastapi.staticfiles import StaticFiles
 import requests
 from dotenv import load_dotenv
 from fastapi import FastAPI
@@ -155,6 +155,9 @@ def chat(request: ChatRequest):
 # ---------------------------------------------------------------
 # 6. Open the test page at http://127.0.0.1:8000
 # ---------------------------------------------------------------
+
 @app.get("/")
 def home():
     return FileResponse("public/index.html")
+app.mount("/public", StaticFiles(directory="public"))
+   
