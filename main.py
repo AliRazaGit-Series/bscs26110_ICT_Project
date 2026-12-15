@@ -1,12 +1,17 @@
 import os
-from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
 import requests
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from groq import Groq
 from pinecone import Pinecone
 from pydantic import BaseModel
+
+BASE_DIR = Path(__file__).resolve().parent
+PUBLIC_DIR = BASE_DIR / "public"
 
 # ---------------------------------------------------------------
 # 1. Load the keys from the .env file
@@ -152,12 +157,17 @@ def chat(request: ChatRequest):
         history.append({"role": "assistant", "content": answer})
 
     return {"answer": answer}
+
+
 # ---------------------------------------------------------------
 # 6. Open the test page at http://127.0.0.1:8000
 # ---------------------------------------------------------------
 
 @app.get("/")
+
 def home():
-    return FileResponse("public/index.html")
-app.mount("/public", StaticFiles(directory="public"))
-   
+    return FileResponse(PUBLIC_DIR / "index.html")
+
+
+if PUBLIC_DIR.is_dir():
+    app.mount("/public", StaticFiles(directory=str(PUBLIC_DIR)), name="public")
